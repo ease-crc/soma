@@ -1,4 +1,4 @@
-Prefix(:=<http://www.ease-crc.org/ont/SOMA-IO.owl#>)
+Prefix(:=<http://www.ease-crc.org/ont/SOMA.owl#>)
 Prefix(dc:=<http://purl.org/dc/elements/1.1/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
@@ -500,6 +500,7 @@ The Function is the purpose or problem solving embodied by the Software Instance
 The Behaviour are the algoirthms used by the Software Instance, e.g., Bubble Sort.
 
 The Structure is the organization of files, classes, objects and method calls of the program code."@en)
+AnnotationAssertion(rdfs:label SOMA:Software "Software"@en)
 SubClassOf(SOMA:Software <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Design>)
 SubClassOf(SOMA:Software ObjectSomeValuesFrom(<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#describes> SOMA:Software_Configuration))
 SubClassOf(SOMA:Software ObjectAllValuesFrom(<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#describes> ObjectUnionOf(SOMA:SoftwareInstance SOMA:Software_Configuration)))
@@ -534,6 +535,7 @@ We support seperate views:
 1. The Software Configuration describes all the necessary files, in which it should also be a File Configuration
 2. It describes a Software Suit, e.g., 'Open Office' consists of Writer, Calc, Impress etc. Note that thus. Software can consist of other Software - this pattern may also be useful when describing Software Components, e.g., that some Software relies on a Database Software.
 3. It describes not the files, but their content (the program code), which can also be seen as the part-whole relationship if one abstracts away from the files."@en)
+AnnotationAssertion(rdfs:label SOMA:Software_Configuration "Software Configuration"@en)
 SubClassOf(SOMA:Software_Configuration <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Configuration>)
 SubClassOf(SOMA:Software_Configuration ObjectExactCardinality(1 <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDescribedBy> SOMA:Software))
 

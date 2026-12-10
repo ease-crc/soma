@@ -1,4 +1,4 @@
-Prefix(:=<http://www.ease-crc.org/ont/SOMA-ACT.owl#>)
+Prefix(:=<http://www.ease-crc.org/ont/SOMA.owl#>)
 Prefix(dc:=<http://purl.org/dc/elements/1.1/>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
@@ -166,7 +166,9 @@ Declaration(ObjectProperty(SOMA:directlyCauses))
 Declaration(ObjectProperty(SOMA:hasAction))
 Declaration(ObjectProperty(SOMA:hasAnswer))
 Declaration(ObjectProperty(SOMA:hasExecutionState))
+Declaration(ObjectProperty(SOMA:hasExpectedTerminalSituation))
 Declaration(ObjectProperty(SOMA:hasInitialSituation))
+Declaration(ObjectProperty(SOMA:hasRequiredInitialSituation))
 Declaration(ObjectProperty(SOMA:hasTerminalSituation))
 Declaration(ObjectProperty(SOMA:isAffectedBy))
 Declaration(ObjectProperty(SOMA:isAskedBy))
@@ -180,14 +182,12 @@ Declaration(ObjectProperty(SOMA:isReplacedBy))
 Declaration(ObjectProperty(SOMA:isTaskOfCreatedRole))
 Declaration(ObjectProperty(SOMA:isTerminalSituationOf))
 Declaration(ObjectProperty(SOMA:isTerminatedBy))
+Declaration(ObjectProperty(SOMA:manifestsIn))
+Declaration(ObjectProperty(SOMA:preventedBy))
+Declaration(ObjectProperty(SOMA:prevents))
 Declaration(ObjectProperty(SOMA:relatesToAnotherRole))
 Declaration(ObjectProperty(SOMA:replaces))
 Declaration(ObjectProperty(SOMA:terminates))
-Declaration(ObjectProperty(<http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation>))
-Declaration(ObjectProperty(<http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation>))
-Declaration(ObjectProperty(<http://www.ease-crc.org/ont/SOMA.owl/manifestsIn>))
-Declaration(ObjectProperty(<http://www.ease-crc.org/ont/SOMA.owl/preventedBy>))
-Declaration(ObjectProperty(<http://www.ease-crc.org/ont/SOMA.owl/prevents>))
 Declaration(NamedIndividual(SOMA:ExecutionState_Active))
 Declaration(NamedIndividual(SOMA:ExecutionState_Cancelled))
 Declaration(NamedIndividual(SOMA:ExecutionState_Failed))
@@ -271,6 +271,15 @@ SubObjectPropertyOf(SOMA:hasExecutionState <http://www.ontologydesignpatterns.or
 ObjectPropertyDomain(SOMA:hasExecutionState <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action>)
 ObjectPropertyRange(SOMA:hasExecutionState SOMA:ExecutionStateRegion)
 
+# Object Property: SOMA:hasExpectedTerminalSituation (has expected terminal situation)
+
+AnnotationAssertion(rdfs:comment SOMA:hasExpectedTerminalSituation "A relation between a Transition and the Situation it is expected to, and does actually, end at. You can assert this relationship when the observed outcome of a transition matches expectations.")
+AnnotationAssertion(rdfs:label SOMA:hasExpectedTerminalSituation "has expected terminal situation"@en)
+SubObjectPropertyOf(SOMA:hasExpectedTerminalSituation SOMA:hasTerminalSituation)
+SubObjectPropertyOf(SOMA:hasExpectedTerminalSituation <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPostcondition>)
+ObjectPropertyDomain(SOMA:hasExpectedTerminalSituation SOMA:SituationTransition)
+ObjectPropertyRange(SOMA:hasExpectedTerminalSituation <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
+
 # Object Property: SOMA:hasInitialSituation (has initial situation)
 
 AnnotationAssertion(rdfs:comment SOMA:hasInitialSituation "A relation between SituationTransitions and Situations, which identifies the Situation the transition starts from.")
@@ -281,6 +290,15 @@ AsymmetricObjectProperty(SOMA:hasInitialSituation)
 IrreflexiveObjectProperty(SOMA:hasInitialSituation)
 ObjectPropertyDomain(SOMA:hasInitialSituation SOMA:SituationTransition)
 ObjectPropertyRange(Annotation(rdfs:comment "If something is an initial situation of some transition, then it must manifest.") SOMA:hasInitialSituation SOMA:ManifestedSituation)
+
+# Object Property: SOMA:hasRequiredInitialSituation (has required initial situation)
+
+AnnotationAssertion(rdfs:comment SOMA:hasRequiredInitialSituation "A relationship between a Situation x and another Situation y that precedes it, such that without y manifesting, it would be impossible for x to manifest.")
+AnnotationAssertion(rdfs:label SOMA:hasRequiredInitialSituation "has required initial situation"@en)
+SubObjectPropertyOf(SOMA:hasRequiredInitialSituation SOMA:hasInitialSituation)
+SubObjectPropertyOf(SOMA:hasRequiredInitialSituation <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPrecondition>)
+ObjectPropertyDomain(SOMA:hasRequiredInitialSituation SOMA:SituationTransition)
+ObjectPropertyRange(SOMA:hasRequiredInitialSituation <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
 
 # Object Property: SOMA:hasTerminalSituation (has terminal situation)
 
@@ -397,6 +415,29 @@ InverseObjectProperties(SOMA:isTerminatedBy SOMA:terminates)
 ObjectPropertyDomain(SOMA:isTerminatedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>)
 ObjectPropertyRange(SOMA:isTerminatedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>)
 
+# Object Property: SOMA:manifestsIn (manifests in)
+
+AnnotationAssertion(rdfs:comment SOMA:manifestsIn "A relationship indicating that a Situation is realized in an Event that actually happened.")
+AnnotationAssertion(rdfs:label SOMA:manifestsIn "manifests in")
+SubObjectPropertyOf(SOMA:manifestsIn <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEvent>)
+
+# Object Property: SOMA:preventedBy (prevented by)
+
+AnnotationAssertion(rdfs:comment SOMA:preventedBy "A relationship indicating a Situation is prevented by another from manifesting.")
+AnnotationAssertion(rdfs:label SOMA:preventedBy "prevented by")
+SubObjectPropertyOf(SOMA:preventedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting>)
+InverseObjectProperties(SOMA:preventedBy SOMA:prevents)
+ObjectPropertyDomain(SOMA:preventedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
+ObjectPropertyRange(SOMA:preventedBy <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
+
+# Object Property: SOMA:prevents (prevents)
+
+AnnotationAssertion(rdfs:comment SOMA:prevents "A relationship indicating that a situation does or would prevent another from manifesting. Useful for reasoning about planning (what to do to avoid some bad outcome) and failure recovery (what aspects of the world state prevent continuing the plan?).")
+AnnotationAssertion(rdfs:label SOMA:prevents "prevents")
+SubObjectPropertyOf(SOMA:prevents <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor>)
+ObjectPropertyDomain(SOMA:prevents <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
+ObjectPropertyRange(SOMA:prevents <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
+
 # Object Property: SOMA:relatesToAnotherRole (relates to another role)
 
 AnnotationAssertion(rdfs:comment SOMA:relatesToAnotherRole "Simple top-level property for relations between two roles.")
@@ -421,47 +462,6 @@ AnnotationAssertion(rdfs:label SOMA:terminates "terminates"@en)
 SubObjectPropertyOf(SOMA:terminates <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith>)
 ObjectPropertyDomain(SOMA:terminates <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>)
 ObjectPropertyRange(SOMA:terminates <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>)
-
-# Object Property: <http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation> (has expected terminal situation)
-
-AnnotationAssertion(rdfs:comment <http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation> "A relation between a Transition and the Situation it is expected to, and does actually, end at. You can assert this relationship when the observed outcome of a transition matches expectations.")
-AnnotationAssertion(rdfs:label <http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation> "has expected terminal situation"@en)
-SubObjectPropertyOf(<http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation> SOMA:hasTerminalSituation)
-SubObjectPropertyOf(<http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPostcondition>)
-ObjectPropertyDomain(<http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation> SOMA:SituationTransition)
-ObjectPropertyRange(<http://www.ease-crc.org/ont/SOMA.owl/hasExpectedTerminalSituation> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
-
-# Object Property: <http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation> (has required initial situation)
-
-AnnotationAssertion(rdfs:comment <http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation> "A relationship between a Situation x and another Situation y that precedes it, such that without y manifesting, it would be impossible for x to manifest.")
-AnnotationAssertion(rdfs:label <http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation> "has required initial situation"@en)
-SubObjectPropertyOf(<http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation> SOMA:hasInitialSituation)
-SubObjectPropertyOf(<http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPrecondition>)
-ObjectPropertyDomain(<http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation> SOMA:SituationTransition)
-ObjectPropertyRange(<http://www.ease-crc.org/ont/SOMA.owl/hasRequiredInitialSituation> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
-
-# Object Property: <http://www.ease-crc.org/ont/SOMA.owl/manifestsIn> (manifests in)
-
-AnnotationAssertion(rdfs:comment <http://www.ease-crc.org/ont/SOMA.owl/manifestsIn> "A relationship indicating that a Situation is realized in an Event that actually happened.")
-AnnotationAssertion(rdfs:label <http://www.ease-crc.org/ont/SOMA.owl/manifestsIn> "manifests in")
-SubObjectPropertyOf(<http://www.ease-crc.org/ont/SOMA.owl/manifestsIn> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEvent>)
-
-# Object Property: <http://www.ease-crc.org/ont/SOMA.owl/preventedBy> (prevented by)
-
-AnnotationAssertion(rdfs:comment <http://www.ease-crc.org/ont/SOMA.owl/preventedBy> "A relationship indicating a Situation is prevented by another from manifesting.")
-AnnotationAssertion(rdfs:label <http://www.ease-crc.org/ont/SOMA.owl/preventedBy> "prevented by")
-SubObjectPropertyOf(<http://www.ease-crc.org/ont/SOMA.owl/preventedBy> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasSetting>)
-InverseObjectProperties(<http://www.ease-crc.org/ont/SOMA.owl/preventedBy> <http://www.ease-crc.org/ont/SOMA.owl/prevents>)
-ObjectPropertyDomain(<http://www.ease-crc.org/ont/SOMA.owl/preventedBy> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
-ObjectPropertyRange(<http://www.ease-crc.org/ont/SOMA.owl/preventedBy> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
-
-# Object Property: <http://www.ease-crc.org/ont/SOMA.owl/prevents> (prevents)
-
-AnnotationAssertion(rdfs:comment <http://www.ease-crc.org/ont/SOMA.owl/prevents> "A relationship indicating that a situation does or would prevent another from manifesting. Useful for reasoning about planning (what to do to avoid some bad outcome) and failure recovery (what aspects of the world state prevent continuing the plan?).")
-AnnotationAssertion(rdfs:label <http://www.ease-crc.org/ont/SOMA.owl/prevents> "prevents")
-SubObjectPropertyOf(<http://www.ease-crc.org/ont/SOMA.owl/prevents> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isSettingFor>)
-ObjectPropertyDomain(<http://www.ease-crc.org/ont/SOMA.owl/prevents> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
-ObjectPropertyRange(<http://www.ease-crc.org/ont/SOMA.owl/prevents> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
 
 # Object Property: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#definesTask> (defines task)
 
@@ -565,10 +565,11 @@ SubClassOf(SOMA:AttentionShift SOMA:MentalTask)
 AnnotationAssertion(rdfs:comment SOMA:Avoiding "A task in which an Agent moves so as to not enter or pass through a location.")
 SubClassOf(SOMA:Avoiding SOMA:Navigating)
 
-# Class: SOMA:Capability (SOMA:Capability)
+# Class: SOMA:Capability (Capability)
 
 AnnotationAssertion(rdfs:label SOMA:Capability "Capability")
 AnnotationAssertion(rdfs:comment SOMA:Capability "The tendency of an object (the bearer) to be able to perform certain tasks together with others (the triggers) and in which the Bearer is the executor of the associated Task and will therefore usually be an Agent.")
+AnnotationAssertion(rdfs:label SOMA:Capability "Capability")
 SubClassOf(SOMA:Capability SOMA:Disposition)
 SubClassOf(SOMA:Capability ObjectExactCardinality(1 <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isDescribedBy> ObjectIntersectionOf(SOMA:Affordance ObjectExactCardinality(1 SOMA:definesBearer <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role>) ObjectExactCardinality(1 SOMA:definesTrigger <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role>) ObjectExactCardinality(1 <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#definesTask> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task>))))
 
@@ -1066,7 +1067,7 @@ Because of open world semantics of DL, the default assumption for a Situation in
 
 As such, an explicit assertion is needed to make a Situation a nonmanifested one: either declare that individual's type NonmanifestedSituation, or assert that it has 0 manifestsIn relations.")
 AnnotationAssertion(rdfs:label SOMA:NonmanifestedSituation "Nonmanifested situation"@en)
-EquivalentClasses(SOMA:NonmanifestedSituation ObjectIntersectionOf(<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation> ObjectExactCardinality(0 <http://www.ease-crc.org/ont/SOMA.owl/manifestsIn> <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>)))
+EquivalentClasses(SOMA:NonmanifestedSituation ObjectIntersectionOf(<http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation> ObjectExactCardinality(0 SOMA:manifestsIn <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event>)))
 SubClassOf(SOMA:NonmanifestedSituation <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation>)
 
 # Class: SOMA:Opening (SOMA:Opening)
@@ -1301,6 +1302,7 @@ SubClassOf(SOMA:SelectingItem ObjectSomeValuesFrom(SOMA:isTaskOfOutputRole Objec
 
 # Class: SOMA:SelfReflection (Self-reflection)
 
+AnnotationAssertion(rdfs:comment SOMA:SelfReflection "The task of evaluating the personal cognitive processes.")
 AnnotationAssertion(rdfs:label SOMA:SelfReflection "Self-reflection")
 AnnotationAssertion(rdfs:comment SOMA:SelfReflection "The task of evaluating the personal cognitive processes.")
 SubClassOf(SOMA:SelfReflection SOMA:MetacognitiveControlling)
