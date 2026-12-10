@@ -169,19 +169,15 @@ The distinction to defines task is necessary to let Dispositions and Affordances
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
         <rdfs:domain rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#SituationTransition"/>
-        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
-        <rdfs:range rdf:nodeID="genid4"/>
+        <rdfs:range rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation"/>
         <rdfs:comment>A relation between SituationTransitions and Situations, which identifies the Situation the transition starts from.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ease-crc.org/ont/SOMA-ACT.owl"/>
         <rdfs:label xml:lang="en">has initial situation</rdfs:label>
     </owl:ObjectProperty>
-    <owl:Class rdf:nodeID="genid4">
-        <owl:complementOf rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#NonmanifestedSituation"/>
-    </owl:Class>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#hasInitialSituation"/>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
-        <owl:annotatedTarget rdf:nodeID="genid4"/>
+        <owl:annotatedTarget rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation"/>
         <rdfs:comment>If something is an initial situation of some transition, then it must manifest.</rdfs:comment>
     </owl:Axiom>
     
@@ -196,19 +192,15 @@ The distinction to defines task is necessary to let Dispositions and Affordances
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
         <rdfs:domain rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#SituationTransition"/>
-        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
-        <rdfs:range rdf:nodeID="genid6"/>
+        <rdfs:range rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation"/>
         <rdfs:comment>A relation between SituationTransitions and Situations, which identifies the Situation the transition ends at.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ease-crc.org/ont/SOMA-ACT.owl"/>
         <rdfs:label xml:lang="en">has terminal situation</rdfs:label>
     </owl:ObjectProperty>
-    <owl:Class rdf:nodeID="genid6">
-        <owl:complementOf rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#NonmanifestedSituation"/>
-    </owl:Class>
     <owl:Axiom>
         <owl:annotatedSource rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#hasTerminalSituation"/>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#range"/>
-        <owl:annotatedTarget rdf:nodeID="genid6"/>
+        <owl:annotatedTarget rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation"/>
         <rdfs:comment>If something is a terminal situation then it must be a manifested situation (regardless of whether it was expected or not).</rdfs:comment>
     </owl:Axiom>
     
@@ -231,9 +223,19 @@ The distinction to defines task is necessary to let Dispositions and Affordances
 
     <owl:ObjectProperty rdf:about="http://www.ease-crc.org/ont/SOMA.owl#isAskedBy">
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#involvesAgent"/>
-        <rdfs:domain rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#QueryingTask"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ease-crc.org/ont/SOMA.owl#CommunicationAction"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#executesTask"/>
+                        <owl:someValuesFrom rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#QueryingTask"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent"/>
-        <rdfs:comment>A relation from a Query to the Agent who asks it.</rdfs:comment>
+        <rdfs:comment>A relation from a communication action that executes a QueryingTask to the Agent who asks the query.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ease-crc.org/ont/SOMA-ACT.owl"/>
         <rdfs:label>is asked by</rdfs:label>
     </owl:ObjectProperty>
@@ -306,7 +308,7 @@ The distinction to &apos;is task defined in&apos; is necessary to let Dispositio
 
     <owl:ObjectProperty rdf:about="http://www.ease-crc.org/ont/SOMA.owl#isInitialSituationOf">
         <rdfs:subPropertyOf rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#isInitialStateOf"/>
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:domain rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation"/>
         <rdfs:range rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#SituationTransition"/>
         <rdfs:comment>A relation between SituationTransitions and Situations, which identifies the Situation the transition starts from.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ease-crc.org/ont/SOMA-ACT.owl"/>
@@ -388,7 +390,7 @@ This relation is seen as transitive.</rdfs:comment>
 
     <owl:ObjectProperty rdf:about="http://www.ease-crc.org/ont/SOMA.owl#isTerminalSituationOf">
         <rdfs:subPropertyOf rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#isTerminalStateOf"/>
-        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+        <rdfs:domain rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation"/>
         <rdfs:range rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#SituationTransition"/>
         <rdfs:comment>A relation between SituationTransitions and Situations, which identifies the Situation the transition ends at.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="http://www.ease-crc.org/ont/SOMA-ACT.owl"/>
@@ -1644,6 +1646,27 @@ This is more general than memorizing, as the later only captures declarative kno
     
 
 
+    <!-- http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation -->
+
+
+    <owl:Class rdf:about="http://www.ease-crc.org/ont/SOMA.owl#ManifestedSituation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
+                    <owl:Class>
+                        <owl:complementOf rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#NonmanifestedSituation"/>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment>A Situation which manifests in at least one event.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.ease-crc.org/ont/SOMA-ACT.owl"/>
+        <rdfs:label xml:lang="en">Manifested situation</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- http://www.ease-crc.org/ont/SOMA.owl#Manipulating -->
 
 
@@ -2867,14 +2890,14 @@ Simulation does not commit itself to state accuracy: the initial state of the si
                         <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
-                <rdfs:subClassOf rdf:nodeID="genid164"/>
+                <rdfs:subClassOf rdf:nodeID="genid170"/>
             </owl:Class>
         </owl:annotatedSource>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid164"/>
+        <owl:annotatedTarget rdf:nodeID="genid170"/>
         <rdfs:comment>If a SituationTransition manifests in some Event, then it also has an initial Situation and a terminal one.</rdfs:comment>
     </owl:Axiom>
-    <owl:Class rdf:nodeID="genid164">
+    <owl:Class rdf:nodeID="genid170">
         <owl:intersectionOf rdf:parseType="Collection">
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#hasInitialSituation"/>
@@ -2896,14 +2919,14 @@ Simulation does not commit itself to state accuracy: the initial state of the si
                         <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
-                <rdfs:subClassOf rdf:nodeID="genid174"/>
+                <rdfs:subClassOf rdf:nodeID="genid180"/>
             </owl:Class>
         </owl:annotatedSource>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid174"/>
+        <owl:annotatedTarget rdf:nodeID="genid180"/>
         <rdfs:comment>A SituationTransition that manifests in some Event also includes an Action. (NOTE (MP): Typically, the Event manifesting it would be that included Action actually so perhaps we can just require that manifestations of SituationTransitions be Actions?)</rdfs:comment>
     </owl:Axiom>
-    <owl:Restriction rdf:nodeID="genid174">
+    <owl:Restriction rdf:nodeID="genid180">
         <owl:onProperty rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#includesEvent"/>
         <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action"/>
     </owl:Restriction>
@@ -2912,14 +2935,14 @@ Simulation does not commit itself to state accuracy: the initial state of the si
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#hasInitialSituation"/>
                 <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
-                <rdfs:subClassOf rdf:nodeID="genid177"/>
+                <rdfs:subClassOf rdf:nodeID="genid183"/>
             </owl:Restriction>
         </owl:annotatedSource>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid177"/>
+        <owl:annotatedTarget rdf:nodeID="genid183"/>
         <rdfs:comment>If a transition has an initial situation then it also has a manifestation.</rdfs:comment>
     </owl:Axiom>
-    <owl:Restriction rdf:nodeID="genid177">
+    <owl:Restriction rdf:nodeID="genid183">
         <owl:onProperty rdf:resource="http://www.ease-crc.org/ont/SOMA.owl/manifestsIn"/>
         <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event"/>
     </owl:Restriction>
@@ -2928,14 +2951,14 @@ Simulation does not commit itself to state accuracy: the initial state of the si
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.ease-crc.org/ont/SOMA.owl#hasTerminalSituation"/>
                 <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
-                <rdfs:subClassOf rdf:nodeID="genid180"/>
+                <rdfs:subClassOf rdf:nodeID="genid186"/>
             </owl:Restriction>
         </owl:annotatedSource>
         <owl:annotatedProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#subClassOf"/>
-        <owl:annotatedTarget rdf:nodeID="genid180"/>
+        <owl:annotatedTarget rdf:nodeID="genid186"/>
         <rdfs:comment>If a transition has a terminal situation then it also has a manifestation.</rdfs:comment>
     </owl:Axiom>
-    <owl:Restriction rdf:nodeID="genid180">
+    <owl:Restriction rdf:nodeID="genid186">
         <owl:onProperty rdf:resource="http://www.ease-crc.org/ont/SOMA.owl/manifestsIn"/>
         <owl:someValuesFrom rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event"/>
     </owl:Restriction>
